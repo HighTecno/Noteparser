@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 import xml.etree.ElementTree as ET
 import os
 
@@ -24,3 +25,12 @@ for part in parts:
             if not is_chord:
                 tick = tick + duration
             print(tick, pitch_str, duration)
+@dataclass
+class Event:
+    tick: int
+    pitch: list[str]
+    duration: int
+    measure: int
+    part: str
+    event_index: int
+    voices: int
